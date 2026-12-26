@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #faf5eb;
+    --bg-surface: #fffdf8;
+    --bg-panel: #f4ecdc;
+    --border-subtle: rgba(112, 84, 52, 0.16);
+    --text-primary: #2a2118;
+    --text-secondary: #685846;
+    --accent-gold: #c9962b;
+    --accent-navy: #120d54;
+  }
+
+  .dark {
+    --bg-canvas: #0b0d1f;
+    --bg-surface: #120d54;
+    --bg-panel: #16143d;
+    --border-subtle: rgba(212, 185, 130, 0.2);
+    --text-primary: #f6f1e6;
+    --text-secondary: #c2bdd6;
+    --accent-gold: #e6b84c;
+    --accent-navy: #120d54;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-display {
+    font-family: "Fraunces", Georgia, serif;
+  }
+
+  .font-mono-num {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* 3D Flip Card */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Subtle Board Table Texture */
+.table-surface-light {
+  background-color: #f6efe0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(230, 184, 58, 0.12), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(200, 109, 45, 0.1), transparent 48%),
+    radial-gradient(circle at 50% 50%, rgba(255, 250, 238, 0.7), transparent 70%);
+}
+
+.table-surface-dark {
+  background-color: #080a18;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(18, 13, 84, 0.75), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(30, 24, 96, 0.55), transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(230, 184, 76, 0.06), transparent 65%);
+}
+
+/* Dice Roll Keyframes */
+@keyframes dice-tumble {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-18deg) scale(1.08); }
+  50% { transform: rotate(16deg) scale(0.96); }
+  75% { transform: rotate(-10deg) scale(1.05); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.animate-dice-tumble {
+  animation: dice-tumble 0.48s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Pawn bounce when landing */
+@keyframes pawn-hop {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-10px); }
+}
+
+.animate-pawn-hop {
+  animation: pawn-hop 0.38s ease-out;
+}
+
+/* Subtle modal entrance */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modal-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Clean scrollbars */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 100, 75, 0.25);
+  border-radius: 999px;
+}
+
+.dark .custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(210, 195, 240, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dice-tumble,
+  .animate-pawn-hop,
+  .animate-modal-in {
+    animation: none;
+  }
+}
