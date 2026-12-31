@@ -352,9 +352,21 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-200">
       {/* Clean Single-Row Top Bar */}
       <header className="sticky top-0 z-40 h-14 px-3 sm:px-5 flex items-center justify-between gap-3 bg-[#fffdf8]/95 dark:bg-[#120d54]/95 border-b border-[var(--border-subtle)] backdrop-blur-md">
-        {/* Zone 1: Brand Title */}
-        <div className="flex items-center gap-2.5 min-w-0 shrink-0">
-          <span className="font-display font-bold text-base sm:text-lg tracking-tight text-[#2a2118] dark:text-[#fff9ec] whitespace-nowrap">
+        {/* Zone 1: Brand Title & Landing Logo */}
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink-0">
+          {!room && (
+            <img
+              src="/logo-header.png"
+              alt="Logo Universitas Negeri Jakarta, Diktisaintek Berdampak, dan Tut Wuri Handayani"
+              referrerPolicy="no-referrer"
+              className="h-7 sm:h-9 w-auto object-contain shrink-0"
+            />
+          )}
+          <span
+            className={`font-display font-bold text-base sm:text-lg tracking-tight text-[#2a2118] dark:text-[#fff9ec] whitespace-nowrap ${
+              !room ? 'hidden sm:inline sm:pl-3 sm:border-l sm:border-[var(--border-subtle)]' : ''
+            }`}
+          >
             {copy.appName}
           </span>
           {room && (

@@ -1,11 +1,11 @@
-import {
+import type {
   BoardTile,
   CardSetId,
   ChallengeItem,
   EvangelismCard,
   PawnColor,
   RowNumber,
-} from '../types/game';
+} from '../types/game.ts';
 
 export const PAWN_COLORS: PawnColor[] = [
   { id: 'crimson', labelId: 'Merah Marun', labelEn: 'Crimson', hex: '#BE3A3A', ring: '#F6B8B8' },

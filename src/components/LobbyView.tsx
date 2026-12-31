@@ -358,7 +358,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
 
   // INITIAL LANDING & ROOM FORM
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         {/* Left Hero Column with real board visual */}
         <div className="lg:col-span-7 flex flex-col justify-between gap-6">
@@ -565,6 +565,22 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Identitas Tugas Akhir (Hanya di halaman awal, tetap sama saat ganti ID/EN) */}
+      <footer className="mt-10 sm:mt-12 pt-6 border-t border-[var(--border-subtle)] text-center text-xs sm:text-[13px] leading-relaxed text-[var(--text-secondary)]">
+        <p className="font-semibold text-[var(--text-primary)]">
+          Proyek Tugas Akhir Mata Kuliah Pendidikan Agama Kristen Semester 125
+        </p>
+        <p className="mt-0.5">
+          Dosen Pengampu: Hudiyekti Prasetyaningtyas, S.S., M.Ed.
+        </p>
+        <ol className="mt-3 space-y-0.5 tabular-nums">
+          <li>1. Davina Alegra Saragih - 1713426050</li>
+          <li>2. Nathanael Maruli Simanjuntak - 1713426065</li>
+          <li>3. Tiffany Daniella Simare-Mare - 1713426075</li>
+          <li>4. Willy Josua Tombeng - 1707626097</li>
+        </ol>
+      </footer>
     </div>
   );
 };

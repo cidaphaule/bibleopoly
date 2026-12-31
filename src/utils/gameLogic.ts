@@ -4,8 +4,8 @@ import {
   GOSPEL_CARD_IDS,
   ROW_CARD_IDS,
   STORY_SETS,
-} from '../data/gameData';
-import {
+} from '../data/gameData.ts';
+import type {
   GameAction,
   GameRoomState,
   LogEntry,
@@ -13,7 +13,7 @@ import {
   Player,
   RowNumber,
   WinInfo,
-} from '../types/game';
+} from '../types/game.ts';
 
 export const VALLEY_TILE_INDEX = 18; // Tile 19: LEMBAH (row=0, col=9)
 
